@@ -1,0 +1,86 @@
+[package]
+name = "gridtokenx-dlms-client"
+version = "0.1.0"
+edition = "2021"
+authors = ["GridTokenX Team"]
+description = "DLMS/COSEM client for GridTokenX Smart Grid Oracle Bridge"
+license = "MIT"
+repository = "https://github.com/gridtokenx/dlms-client"
+keywords = ["dlms", "cosem", "smart-meter", "energy", "solana", "oracle"]
+categories = ["network-programming", "cryptography"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Cryptography (AES-GCM for DLMS HLS)
+aes-gcm = "0.10"
+aes = "0.8"
+sha2 = "0.10"
+hmac = "0.12"
+getrandom = "0.2"
+
+# TLS/DTLS support
+tokio-rustls = "0.26"
+rustls-pemfile = "2.0"
+webpki-roots = "0.26"
+
+# Solana integration
+solana-sdk = "2.0"
+solana-client = "2.0"
+bs58 = "0.5"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Async trait
+async-trait = "0.1"
+
+# Utilities
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+bytes = "1.5"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+num-traits = "0.2"
+num-derive = "0.4"
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Serial port support (optional)
+serialport = { version = "4.3", optional = true }
+
+[dev-dependencies]
+tokio-test = "0.4"
+pretty_assertions = "1.4"
+
+[[bin]]
+name = "dlms-client"
+path = "src/main.rs"
+
+[[bin]]
+name = "dlms-simulator"
+path = "src/bin/simulator.rs"
+
+[[example]]
+name = "read_meter"
+path = "examples/read_meter.rs"
+
+[features]
+default = []
+simulator = []  # Enable meter simulator for testing
+serial = ["serialport"]  # Enable real serial port support
+hls = []  # Enable HLS authentication commands in CLI
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

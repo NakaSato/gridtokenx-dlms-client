@@ -1,0 +1,27 @@
+# Build artifacts
+/target/
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Keypairs (never commit!)
+*.json
+!package.json
+keypair*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+*.log
+test_output/
